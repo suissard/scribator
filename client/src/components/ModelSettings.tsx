@@ -24,12 +24,12 @@ function Option({ selected, label, detail, badge, onPick, disabled }: { selected
         onClick={onPick}
         className={cn('flex w-full cursor-pointer items-start justify-between gap-2 rounded-md px-3 py-2 text-left', selected ? 'bg-accent-soft' : 'hover:bg-accent-soft/50')}
       >
-        <span className="min-w-0">
-          <span className="flex items-center gap-2 text-sm font-medium">
-            <span className="truncate">{label}</span>
+        <span className="min-w-0 flex-1">
+          <span className="flex flex-wrap items-center gap-2 text-sm font-medium">
+            <span className="wrap-anywhere">{label}</span>
             {badge && <Badge className="bg-ok/10 text-ok">Gratuit</Badge>}
           </span>
-          <span className="block text-xs text-muted">{detail}</span>
+          <span className="block wrap-anywhere text-xs text-muted">{detail}</span>
         </span>
         {selected && <Check size={16} className="mt-0.5 shrink-0 text-accent" />}
       </button>
@@ -69,7 +69,7 @@ export function ModelSettings({ project, compact }: { project: Project; compact?
   return (
     <Card className={cn('space-y-2', compact && 'p-4')}>
       <h2 className={compact ? 'text-sm font-semibold' : 'font-semibold'}>Modèle de rédaction</h2>
-      <p className="break-all text-sm">{label}</p>
+      <p className="wrap-anywhere text-sm">{label}</p>
       {!compact && <p className="text-sm text-muted">Il écrit le concept, la trame et les scènes de ce livre. Vous pouvez en changer à tout moment.</p>}
       <ErrorNote error={open ? null : error} />
       <Button size="sm" variant="secondary" disabled={job !== null} onClick={() => setOpen(true)}>Changer de modèle</Button>

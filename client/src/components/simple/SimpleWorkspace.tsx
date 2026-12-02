@@ -18,7 +18,7 @@ import {
   Trash2,
   Wand2,
 } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { pb } from '@/api/pocketbase';
 import { api } from '@/api/server';
 import { RichTextEditor } from '@/components/editor/RichTextEditor';
@@ -79,9 +79,16 @@ export function SimpleStepper({
 }) {
   const unlocked = maxStep(status);
   const currentView = active >= 4 ? 4 : active;
+  const navRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const el = navRef.current?.querySelector<HTMLElement>('[aria-current="step"]');
+    el?.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' });
+  }, [currentView]);
+
   return (
-    <nav aria-label="Étapes de votre livre" className="border-b border-line bg-card px-4 py-2.5">
-      <div className="mx-auto flex max-w-4xl flex-nowrap gap-2 overflow-x-auto">
+    <nav aria-label="Étapes de votre livre" className="border-b border-line bg-card px-2.5 py-2 sm:px-4 sm:py-2.5">
+      <div ref={navRef} className="mx-auto flex max-w-4xl flex-nowrap gap-1.5 overflow-x-auto sm:gap-2">
         {SIMPLE_STEPS.map(({ view, label }) => {
           const enabled = view <= unlocked;
           const isCurrent = view === currentView;
@@ -94,7 +101,7 @@ export function SimpleStepper({
               aria-current={isCurrent ? 'step' : undefined}
               onClick={() => onSelect(view)}
               className={cn(
-                'flex shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-lg border-2 px-3.5 py-2 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-40 sm:text-base',
+                'flex shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-lg border-2 px-3 py-1.5 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-40 sm:px-3.5 sm:py-2 sm:text-base',
                 isCurrent
                   ? 'border-accent bg-accent-soft font-bold text-accent'
                   : done
@@ -177,8 +184,8 @@ function SimpleStep1({ project }: { project: Project }) {
   const approxPages = Math.max(1, Math.round((form.target_chapter_count * form.target_words_per_chapter) / 250));
 
   return (
-    <div className="mx-auto max-w-3xl space-y-6 p-4 sm:p-6">
-      <Card className="space-y-4 p-6">
+    <div className="mx-auto max-w-3xl space-y-5 p-3 sm:space-y-6 sm:p-6">
+      <Card className="space-y-4 p-4 sm:p-6">
         <div className="space-y-1">
           <h1 className="font-serif text-2xl font-bold">1. Racontez votre histoire</h1>
           <p className="text-base text-muted">
@@ -202,7 +209,7 @@ function SimpleStep1({ project }: { project: Project }) {
         />
       </Card>
 
-      <Card className="space-y-4 p-6">
+      <Card className="space-y-4 p-4 sm:p-6">
         <div className="space-y-1">
           <h2 className="font-serif text-xl font-bold">2. Longueur du livre</h2>
           <p className="text-base text-muted">
@@ -256,14 +263,14 @@ function SimpleStep1({ project }: { project: Project }) {
         </div>
       </Card>
 
-      <Card className="p-5">
+      <Card className="p-4 sm:p-5">
         <button
           type="button"
           aria-expanded={showRef}
           onClick={() => setShowRef((v) => !v)}
           className="flex w-full cursor-pointer items-center justify-between gap-3 text-left"
         >
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="flex min-w-0 flex-1 flex-wrap items-center gap-2">
             <span className="font-serif text-lg font-bold">C'est la suite d'un livre existant ? (facultatif)</span>
             {uploaded && <Badge className="bg-ok-soft text-ok">Ancien livre enregistré ✓</Badge>}
           </div>
@@ -277,12 +284,12 @@ function SimpleStep1({ project }: { project: Project }) {
             </p>
             <label
               className={cn(
-                'flex cursor-pointer flex-col items-center justify-center gap-2.5 rounded-xl border-2 border-dashed p-6 text-center transition-colors',
+                'flex cursor-pointer flex-col items-center justify-center gap-2.5 rounded-xl border-2 border-dashed p-4 text-center transition-colors sm:p-6',
                 uploaded ? 'border-ok bg-ok-soft/60 text-ok' : 'border-accent/45 bg-accent-soft/40 hover:bg-accent-soft',
               )}
             >
               <FileUp size={30} className={uploaded ? 'text-ok' : 'text-accent'} />
-              <span className="text-base font-semibold">
+              <span className="max-w-full text-base font-semibold wrap-anywhere">
                 {uploaded || 'Cliquez ici pour choisir votre ancien livre (PDF, Word, EPUB ou Texte)'}
               </span>
               <span className="text-xs text-muted">
@@ -302,7 +309,7 @@ function SimpleStep1({ project }: { project: Project }) {
         )}
       </Card>
 
-      <Card className="space-y-3 p-5">
+      <Card className="space-y-3 p-4 sm:p-5">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h2 className="font-serif text-lg font-bold">Titre du livre</h2>
           <VoiceDictationButton
@@ -336,6 +343,7 @@ function SimpleStep1({ project }: { project: Project }) {
               <Button
                 variant="secondary"
                 size="lg"
+                className="w-full sm:w-auto"
                 disabled={!canAnalyze || busy || running}
                 onClick={() => setConfirmReanalyze(true)}
               >
@@ -394,9 +402,9 @@ function SimpleStep2({ project }: { project: Project }) {
   const characters = project.story_bible?.characters ?? [];
 
   return (
-    <div className="mx-auto max-w-3xl space-y-6 p-4 sm:p-6">
+    <div className="mx-auto max-w-3xl space-y-5 p-3 sm:space-y-6 sm:p-6">
       {refMemory && (
-        <Card className="space-y-3 border-2 border-accent/25 bg-accent-soft/40 p-5">
+        <Card className="space-y-3 border-2 border-accent/25 bg-accent-soft/40 p-4 wrap-anywhere sm:p-5">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <h2 className="font-serif text-lg font-bold">Ce que nous avons retenu de votre ancien livre</h2>
             <SpeakButton compact text={`${refMemory.summary}. ${refMemory.ending_state}`} label="Écouter ce rappel" />
@@ -410,7 +418,7 @@ function SimpleStep2({ project }: { project: Project }) {
         </Card>
       )}
 
-      <Card className="space-y-4 p-6">
+      <Card className="space-y-4 p-4 sm:p-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <h1 className="font-serif text-2xl font-bold">Le résumé de votre histoire</h1>
           <SpeakButton compact text={project.reformulated_concept} label="Écouter le résumé" />
@@ -418,7 +426,7 @@ function SimpleStep2({ project }: { project: Project }) {
         <p className="text-sm text-muted">
           Vous pouvez cliquer directement dans le texte ci-dessous pour le corriger, ou demander un correctif à l'IA juste en dessous.
         </p>
-        <div className="rounded-lg border border-line bg-paper p-4">
+        <div className="rounded-lg border border-line bg-paper p-3 sm:p-4">
           <RichTextEditor value={project.reformulated_concept} onChange={save} ariaLabel="Résumé de votre histoire" />
         </div>
       </Card>
@@ -474,9 +482,9 @@ function SimpleStep2({ project }: { project: Project }) {
       </div>
 
       {characters.length > 0 && (
-        <Card className="space-y-3 p-6">
+        <Card className="space-y-3 p-4 sm:p-6">
           <h2 className="font-serif text-xl font-bold">Les personnages de votre histoire</h2>
-          <ul className="space-y-2 text-base">
+          <ul className="space-y-2 text-base wrap-anywhere">
             {characters.map((c) => (
               <li key={c.id} className="rounded-lg border border-line bg-paper p-3">
                 <strong className="font-semibold">{c.name}</strong> ({c.role}) — {c.traits}.{' '}
@@ -521,7 +529,7 @@ function SimpleChapterItem({
   };
 
   return (
-    <Card className="space-y-3 p-5">
+    <Card className="space-y-3 p-4 sm:p-5">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <span className="font-serif text-xl font-bold text-accent">Chapitre {chapter.chapter_number}</span>
         <div className="flex flex-wrap items-center gap-1.5">
@@ -549,12 +557,6 @@ function SimpleChapterItem({
               </Button>
             </>
           )}
-          <VoiceDictationButton
-            compact
-            label="Dicter"
-            value={form.brief_summary}
-            onChange={(next) => update({ brief_summary: next })}
-          />
           {pending && (
             <Button
               variant="ghost"
@@ -577,13 +579,23 @@ function SimpleChapterItem({
           onChange={(e) => update({ title: e.target.value })}
         />
       </Field>
-      <Field label="Ce qui se passe dans ce chapitre">
+      <div className="space-y-2">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <span className="text-sm font-medium">Ce qui se passe dans ce chapitre</span>
+          <VoiceDictationButton
+            compact
+            label="Dicter"
+            value={form.brief_summary}
+            onChange={(next) => update({ brief_summary: next })}
+          />
+        </div>
         <Textarea
+          aria-label="Ce qui se passe dans ce chapitre"
           className="min-h-24 text-base leading-relaxed"
           value={form.brief_summary}
           onChange={(e) => update({ brief_summary: e.target.value })}
         />
-      </Field>
+      </div>
 
       <Dialog
         open={confirmDelete}
@@ -646,8 +658,8 @@ function SimpleStep3({ project }: { project: Project }) {
   };
 
   return (
-    <div className="mx-auto max-w-3xl space-y-6 p-4 sm:p-6">
-      <Card className="space-y-2 p-6">
+    <div className="mx-auto max-w-3xl space-y-5 p-3 sm:space-y-6 sm:p-6">
+      <Card className="space-y-2 p-4 sm:p-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <h1 className="font-serif text-2xl font-bold">Le plan de vos {chapters.length} chapitres</h1>
           <SpeakButton compact text={fullOutlineText} label="Écouter le plan" />
@@ -672,7 +684,7 @@ function SimpleStep3({ project }: { project: Project }) {
       </div>
 
       <form
-        className="flex flex-wrap gap-2"
+        className="flex flex-col gap-2 sm:flex-row"
         onSubmit={(e) => {
           e.preventDefault();
           if (!newTitle.trim()) return;
@@ -687,12 +699,12 @@ function SimpleStep3({ project }: { project: Project }) {
       >
         <Input
           aria-label="Titre du nouveau chapitre"
-          className="min-w-48 flex-1"
+          className="min-w-0 flex-1"
           placeholder="Titre d'un nouveau chapitre à ajouter…"
           value={newTitle}
           onChange={(e) => setNewTitle(e.target.value)}
         />
-        <Button type="submit" variant="secondary" disabled={busy || !newTitle.trim()}>
+        <Button type="submit" variant="secondary" className="w-full shrink-0 sm:w-auto" disabled={busy || !newTitle.trim()}>
           <Plus size={16} /> Ajouter un chapitre
         </Button>
       </form>
@@ -721,8 +733,8 @@ function SimpleStep3({ project }: { project: Project }) {
 
       <ErrorNote error={error} />
 
-      <div className="sticky bottom-3 z-10 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-line bg-card/95 p-3 shadow-md backdrop-blur">
-        <Button variant="ghost" size="lg" onClick={() => setStep(2)}>
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-line bg-card/95 p-3 shadow-md backdrop-blur sm:sticky sm:bottom-3 sm:z-10">
+        <Button variant="ghost" size="lg" className="w-full sm:w-auto" onClick={() => setStep(2)}>
           <ArrowLeft size={18} /> Résumé
         </Button>
 
@@ -758,7 +770,7 @@ function SimpleStep3({ project }: { project: Project }) {
 function SimpleSceneItem({ scene, showPartHeader }: { scene: Scene; showPartHeader: boolean }) {
   const saveContent = useAutoSave<string>((content) => pb.collection('scenes').update(scene.id, { content }));
   return (
-    <div className="space-y-3 rounded-xl border border-line bg-paper p-5">
+    <div className="min-w-0 space-y-3 rounded-xl border border-line bg-paper p-3.5 sm:p-5">
       {showPartHeader && (
         <div className="flex flex-wrap items-center justify-between gap-2">
           <span className="text-sm font-semibold text-muted">Partie {scene.scene_number}</span>
@@ -789,12 +801,18 @@ function SimpleStep5Book({ project }: { project: Project }) {
   const [dictatedChange, setDictatedChange] = useState('');
   const [confirmRewrite, setConfirmRewrite] = useState(false);
   const [confirmWriteAll, setConfirmWriteAll] = useState(false);
+  const chaptersStripRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (activeId && chapters.some((c) => c.id === activeId)) return;
     const next = chapters.find((c) => c.status !== 'APPROVED') ?? chapters[0];
     if (next) setActive(next.id);
   }, [activeId, chapters, setActive]);
+
+  useEffect(() => {
+    const el = chaptersStripRef.current?.querySelector<HTMLElement>('[aria-current="true"]');
+    el?.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' });
+  }, [activeId]);
 
   useEffect(() => {
     setDictatedChange('');
@@ -848,13 +866,13 @@ function SimpleStep5Book({ project }: { project: Project }) {
   };
 
   return (
-    <div className="mx-auto max-w-4xl space-y-6 p-4 sm:p-6">
+    <div className="mx-auto max-w-4xl space-y-5 p-3 sm:space-y-6 sm:p-6">
       {allDone && (
-        <Card className="space-y-4 border-2 border-ok/40 bg-ok-soft/60 p-6">
+        <Card className="space-y-4 border-2 border-ok/40 bg-ok-soft/60 p-4 sm:p-6">
           <div className="flex items-start gap-3">
             <BookOpen className="mt-1 shrink-0 text-ok" size={28} />
-            <div className="space-y-1">
-              <h2 className="font-serif text-2xl font-bold text-ink">
+            <div className="min-w-0 space-y-1">
+              <h2 className="font-serif text-2xl font-bold text-ink wrap-anywhere">
                 Félicitations, votre livre « {project.title} » est terminé !
               </h2>
               <p className="text-base text-muted">
@@ -862,7 +880,7 @@ function SimpleStep5Book({ project }: { project: Project }) {
               </p>
             </div>
           </div>
-          <div className="grid gap-3 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             <Button variant="primary" size="lg" disabled={busy} onClick={() => exportFile('docx')}>
               <Download size={20} /> Imprimer / Word (.docx)
             </Button>
@@ -873,9 +891,9 @@ function SimpleStep5Book({ project }: { project: Project }) {
         </Card>
       )}
 
-      <Card className="space-y-4 p-5">
+      <Card className="space-y-4 p-4 sm:p-5">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="space-y-1">
+          <div className="min-w-0 space-y-1">
             <h2 className="text-lg font-semibold">
               Progression : {approvedCount} sur {chapters.length} chapitres validés
             </h2>
@@ -885,6 +903,7 @@ function SimpleStep5Book({ project }: { project: Project }) {
             <Button
               variant="secondary"
               size="md"
+              className="w-full sm:w-auto"
               disabled={busy}
               loading={doing === 'write-all'}
               onClick={() => setConfirmWriteAll(true)}
@@ -898,7 +917,7 @@ function SimpleStep5Book({ project }: { project: Project }) {
           <div className="h-full rounded-full bg-ok transition-[width] duration-300" style={{ width: `${progressPct}%` }} />
         </div>
 
-        <div className="flex flex-wrap gap-2">
+        <div ref={chaptersStripRef} className="flex flex-nowrap gap-2 overflow-x-auto pb-1 sm:max-h-56 sm:flex-wrap sm:overflow-y-auto sm:pb-0">
           {chapters.map((c) => {
             const isCurrent = c.id === activeId;
             const isDone = c.status === 'APPROVED';
@@ -909,9 +928,10 @@ function SimpleStep5Book({ project }: { project: Project }) {
               <button
                 key={c.id}
                 type="button"
+                aria-current={isCurrent ? 'true' : undefined}
                 onClick={() => setActive(c.id)}
                 className={cn(
-                  'flex max-w-56 cursor-pointer items-center gap-2 rounded-lg border-2 px-3.5 py-2 text-left text-sm font-semibold transition-colors',
+                  'flex max-w-[min(15rem,78vw)] shrink-0 cursor-pointer items-center gap-2 rounded-lg border-2 px-3.5 py-2 text-left text-sm font-semibold transition-colors sm:max-w-60',
                   isCurrent
                     ? 'border-accent bg-accent-soft text-accent'
                     : isDone
@@ -941,16 +961,16 @@ function SimpleStep5Book({ project }: { project: Project }) {
       </Card>
 
       {chapter && (
-        <Card className="space-y-5 p-6">
+        <Card className="space-y-5 p-4 sm:p-6">
           <div className="flex flex-wrap items-start justify-between gap-4 border-b border-line pb-4">
-            <div className="min-w-0 flex-1">
+            <div className="min-w-0 w-full sm:w-auto sm:flex-1">
               <Badge className={cn('mb-2 text-sm', CHAPTER_STATUS_INFO[chapter.status].className)}>
                 {CHAPTER_STATUS_INFO[chapter.status].label}
               </Badge>
-              <h1 className="font-serif text-2xl font-bold">
+              <h1 className="font-serif text-2xl font-bold wrap-anywhere">
                 Chapitre {chapter.chapter_number} : {chapter.title}
               </h1>
-              <p className="mt-1 text-base text-muted">{chapter.brief_summary}</p>
+              <p className="mt-1 text-base text-muted wrap-anywhere">{chapter.brief_summary}</p>
             </div>
             {chapterFullText && <SpeakButton compact text={chapterFullText} label="Écouter ce chapitre" />}
           </div>
@@ -1144,15 +1164,15 @@ function SimpleStep5Book({ project }: { project: Project }) {
       )}
 
       {writtenCount > 0 && !allDone && (
-        <Card className="space-y-4 p-5">
+        <Card className="space-y-4 p-4 sm:p-5">
           <div className="flex items-center gap-2">
-            <BookOpen className="text-muted" size={20} />
+            <BookOpen className="shrink-0 text-muted" size={20} />
             <h2 className="font-serif text-xl font-bold">Télécharger un aperçu provisoire</h2>
           </div>
           <p className="text-sm text-muted">
             Vous pouvez déjà télécharger les chapitres rédigés pour les imprimer ou les relire sur tablette.
           </p>
-          <div className="grid gap-3 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             <Button variant="secondary" size="lg" disabled={busy} onClick={() => exportFile('docx')}>
               <Download size={18} /> Imprimer / Word (.docx)
             </Button>

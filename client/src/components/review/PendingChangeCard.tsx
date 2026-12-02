@@ -37,7 +37,7 @@ function resolveEntityName(bible: StoryBible | null | undefined, section: string
 
 function BiblePatch({ payload, bible }: { payload: BiblePatchPayload; bible?: StoryBible | null }) {
   return (
-    <ul className="space-y-1.5 text-sm">
+    <ul className="space-y-1.5 text-sm wrap-anywhere">
       {payload.operations.map((op, i) => (
         <li key={i}>
           {op.op === 'add' && (
@@ -66,7 +66,7 @@ function BiblePatch({ payload, bible }: { payload: BiblePatchPayload; bible?: St
 
 function StyleSuggestion({ payload }: { payload: StyleSuggestionPayload }) {
   return (
-    <div className="space-y-2 text-sm">
+    <div className="space-y-2 text-sm wrap-anywhere">
       <p>{payload.explanation}</p>
       {payload.evidence.map((e, i) => (
         <div key={i} className="rounded bg-paper p-2 font-serif text-xs">

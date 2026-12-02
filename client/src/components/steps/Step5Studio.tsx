@@ -88,11 +88,11 @@ export function Step5Studio({ project }: { project: Project }) {
   const chapterPct = chapter?.target_words ? Math.min(100, Math.round((words / chapter.target_words) * 100)) : 0;
 
   return (
-    <div className="grid gap-4 p-4 lg:grid-cols-[15rem_minmax(0,1fr)_19rem]">
-      <aside aria-label="Chapitres" className="lg:sticky lg:top-28 lg:max-h-[calc(100vh-8rem)] lg:overflow-y-auto">
-        <ul className="flex gap-1.5 overflow-x-auto lg:block lg:space-y-1">
+    <div className="grid grid-cols-1 gap-4 p-3 sm:p-4 lg:grid-cols-[220px_minmax(0,1fr)] xl:grid-cols-[220px_minmax(0,1fr)_290px]">
+      <aside aria-label="Chapitres" className="min-w-0 lg:sticky lg:top-28 lg:max-h-[calc(100vh-8rem)] lg:overflow-y-auto">
+        <ul className="flex gap-1.5 overflow-x-auto pb-1 lg:block lg:space-y-1 lg:pb-0">
           {chapters.map((c) => (
-            <li key={c.id} className="shrink-0">
+            <li key={c.id} className="max-w-56 shrink-0 lg:max-w-none">
               <button
                 type="button"
                 aria-current={c.id === activeId ? 'true' : undefined}
@@ -131,10 +131,10 @@ export function Step5Studio({ project }: { project: Project }) {
                   </Button>
                 )}
               </div>
-              <h2 className="font-serif text-2xl font-semibold">
+              <h2 className="font-serif text-2xl font-semibold wrap-anywhere">
                 {chapter.chapter_number}. {chapter.title}
               </h2>
-              <p className="text-sm text-muted">{chapter.brief_summary}</p>
+              <p className="text-sm text-muted wrap-anywhere">{chapter.brief_summary}</p>
             </header>
 
             <ErrorNote error={error} />
@@ -223,11 +223,11 @@ export function Step5Studio({ project }: { project: Project }) {
                     })
                   }
                 />
-                <div className="sticky bottom-3 z-10 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-line bg-card/95 p-3 shadow-md backdrop-blur">
-                  <Button variant="secondary" disabled={busy || running} loading={doing === 'plan'} onClick={() => act('plan', () => api.planScenes(chapter.id))}>
+                <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-line bg-card/95 p-3 shadow-md backdrop-blur sm:sticky sm:bottom-3 sm:z-10">
+                  <Button variant="secondary" className="w-full sm:w-auto" disabled={busy || running} loading={doing === 'plan'} onClick={() => act('plan', () => api.planScenes(chapter.id))}>
                     {doing !== 'plan' && <ListTree size={16} />} Replanifier les scènes
                   </Button>
-                  <Button variant="primary" size="lg" disabled={busy || running} onClick={() => act('write', () => api.writeChapter(chapter.id))}>
+                  <Button variant="primary" size="lg" className="w-full sm:w-auto" disabled={busy || running} onClick={() => act('write', () => api.writeChapter(chapter.id))}>
                     {hasWrittenScene ? <Play size={16} /> : <PenLine size={16} />}
                     {hasWrittenScene ? "Reprendre l'écriture" : 'Écrire le chapitre'}
                   </Button>
@@ -256,17 +256,18 @@ export function Step5Studio({ project }: { project: Project }) {
                     }
                   />
                 )}
-                <div className="sticky bottom-3 z-10 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-line bg-card/95 p-3 shadow-md backdrop-blur">
-                  <div>
-                    {!blocked && (
-                      <Button variant="secondary" disabled={busy || running} onClick={() => setConfirmRewrite(true)}>
-                        <RefreshCw size={15} /> Réécrire le chapitre
-                      </Button>
-                    )}
-                  </div>
+                <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-line bg-card/95 p-3 shadow-md backdrop-blur sm:sticky sm:bottom-3 sm:z-10">
+                  {!blocked ? (
+                    <Button variant="secondary" className="w-full sm:w-auto" disabled={busy || running} onClick={() => setConfirmRewrite(true)}>
+                      <RefreshCw size={15} /> Réécrire le chapitre
+                    </Button>
+                  ) : (
+                    <div className="hidden sm:block" />
+                  )}
                   <Button
                     variant="success"
                     size="lg"
+                    className="w-full sm:w-auto"
                     disabled={busy || running}
                     loading={doing === 'approve'}
                     onClick={() =>
@@ -314,7 +315,7 @@ export function Step5Studio({ project }: { project: Project }) {
         )}
       </section>
 
-      <aside aria-label="Mémoire du livre" className="space-y-4 lg:sticky lg:top-28 lg:max-h-[calc(100vh-8rem)] lg:overflow-y-auto">
+      <aside aria-label="Mémoire du livre" className="min-w-0 space-y-4 lg:col-start-2 xl:col-start-auto xl:sticky xl:top-28 xl:max-h-[calc(100vh-8rem)] xl:overflow-y-auto">
         {changes.length > 0 && (
           <div className="space-y-3">
             <div className="flex items-center justify-between">

@@ -56,24 +56,24 @@ function ChapterCard({
 
   return (
     <div ref={setNodeRef} style={{ transform: CSS.Transform.toString(transform), transition }}>
-      <Card className="flex gap-3 p-4">
+      <Card className="flex gap-2.5 p-3 sm:gap-3 sm:p-4">
         {pending ? (
           <button
             type="button"
             aria-label={`Déplacer le chapitre ${chapter.chapter_number}`}
-            className="cursor-grab touch-none self-start text-muted hover:text-ink"
+            className="shrink-0 cursor-grab touch-none self-start text-muted hover:text-ink"
             {...attributes}
             {...listeners}
           >
             <GripVertical size={18} />
           </button>
         ) : (
-          <span className="w-[18px]" />
+          <span className="w-[18px] shrink-0" />
         )}
-        <div className="flex-1 space-y-2">
+        <div className="min-w-0 flex-1 space-y-2">
           <div className="flex flex-wrap items-center gap-2">
             <span className="text-sm font-semibold tabular-nums">{chapter.chapter_number}.</span>
-            <Input aria-label="Titre du chapitre" className="h-9 min-w-44 flex-1" value={form.title} onChange={(e) => edit({ title: e.target.value })} />
+            <Input aria-label="Titre du chapitre" className="h-9 min-w-0 flex-1 basis-36" value={form.title} onChange={(e) => edit({ title: e.target.value })} />
             {!pending ? (
               <Badge className="bg-surface text-muted" title="Ce chapitre a déjà commencé à être rédigé">
                 <Lock size={11} /> Déjà engagé
@@ -91,8 +91,8 @@ function ChapterCard({
               )
             )}
           </div>
-          <Textarea aria-label="Résumé du chapitre" className="min-h-16" value={form.brief_summary} onChange={(e) => edit({ brief_summary: e.target.value })} />
-          <div className="flex items-center justify-between gap-2">
+          <Textarea aria-label="Résumé du chapitre" className="min-h-20" value={form.brief_summary} onChange={(e) => edit({ brief_summary: e.target.value })} />
+          <div className="flex flex-wrap items-center justify-between gap-2">
             <label className="flex items-center gap-2 text-xs text-muted">
               Mots visés
               <Input
@@ -164,7 +164,7 @@ export function Step3Outline({ project }: { project: Project }) {
   };
 
   return (
-    <div className="mx-auto max-w-3xl space-y-4 p-4 sm:p-6">
+    <div className="mx-auto max-w-3xl space-y-4 p-3 sm:p-6">
       <Card className="flex flex-wrap items-center justify-between gap-2 p-4">
         <span className="text-sm font-semibold tabular-nums">
           {chapters.length} {chapters.length > 1 ? 'chapitres' : 'chapitre'} · {formatNumber(totalWords)} mots visés
@@ -191,7 +191,7 @@ export function Step3Outline({ project }: { project: Project }) {
       </DndContext>
 
       <form
-        className="flex gap-2"
+        className="flex flex-col gap-2 sm:flex-row"
         onSubmit={(e) => {
           e.preventDefault();
           if (!newTitle.trim()) return;
@@ -206,11 +206,12 @@ export function Step3Outline({ project }: { project: Project }) {
       >
         <Input
           aria-label="Titre du nouveau chapitre"
+          className="min-w-0 flex-1"
           placeholder="Titre d'un nouveau chapitre"
           value={newTitle}
           onChange={(e) => setNewTitle(e.target.value)}
         />
-        <Button type="submit" variant="secondary" disabled={busy || !newTitle.trim()}>
+        <Button type="submit" variant="secondary" className="w-full shrink-0 sm:w-auto" disabled={busy || !newTitle.trim()}>
           <Plus size={14} /> Ajouter
         </Button>
       </form>
@@ -236,13 +237,14 @@ export function Step3Outline({ project }: { project: Project }) {
 
       <ErrorNote error={error} />
 
-      <div className="sticky bottom-3 z-10 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-line bg-card/95 p-3 shadow-md backdrop-blur">
-        <Button variant="secondary" disabled={busy || running} onClick={() => setRegenOpen(true)}>
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-line bg-card/95 p-3 shadow-md backdrop-blur sm:sticky sm:bottom-3 sm:z-10">
+        <Button variant="secondary" className="w-full sm:w-auto" disabled={busy || running} onClick={() => setRegenOpen(true)}>
           <RefreshCw size={15} /> Régénérer la trame…
         </Button>
         {project.status === 'STEP_3_OUTLINE_REVIEW' ? (
           <Button
             variant="primary"
+            className="w-full sm:w-auto"
             disabled={busy || running || chapters.length === 0}
             onClick={() =>
               void run(async () => {
@@ -258,7 +260,7 @@ export function Step3Outline({ project }: { project: Project }) {
             Rédiger le premier chapitre <ArrowRight size={16} />
           </Button>
         ) : (
-          <Button variant="primary" onClick={() => setStep(4)}>
+          <Button variant="primary" className="w-full sm:w-auto" onClick={() => setStep(4)}>
             Aller au Studio <ArrowRight size={16} />
           </Button>
         )}

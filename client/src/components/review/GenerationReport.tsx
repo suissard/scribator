@@ -19,9 +19,9 @@ const PURPOSES: Record<string, string> = {
 
 function Stat({ label, value }: { label: string; value: string }) {
   return (
-    <div>
+    <div className="min-w-0">
       <p className="text-xs text-muted">{label}</p>
-      <p className="text-lg font-semibold tabular-nums">{value}</p>
+      <p className="text-lg font-semibold tabular-nums wrap-anywhere">{value}</p>
     </div>
   );
 }
@@ -78,7 +78,7 @@ export function GenerationReport({ projectId, refreshKey }: { projectId: string;
         <Stat label="Mots écrits" value={formatNumber(report.words)} />
         <Stat label="Coût pour 1 000 mots" value={report.cost_per_1000_words === null ? '–' : formatUsd(report.cost_per_1000_words)} />
       </div>
-      <div className="overflow-x-auto">
+      <div className="max-w-full overflow-x-auto">
         <table className="w-full text-sm">
           <caption className="sr-only">Détail par type d'appel, tokens compris</caption>
           <thead>

@@ -70,10 +70,15 @@ function StyleEditor({
         </div>
         <Button size="sm" variant="ghost" onClick={() => setHistory(true)}><History size={14} /> Historique</Button>
       </div>
-      <div className="grid gap-3 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         {STYLE_TEXT.map(([key, label]) => (
           <Field key={key} label={label}>
-            <Input value={style[key] as string} onChange={(e) => setStyle({ ...style, [key]: e.target.value })} />
+            <Textarea
+              rows={1}
+              className="min-h-10 resize-none py-2"
+              value={style[key] as string}
+              onChange={(e) => setStyle({ ...style, [key]: e.target.value })}
+            />
           </Field>
         ))}
       </div>
@@ -156,11 +161,11 @@ function BibleEditor({
       <section className="space-y-2">
         <h3 className="text-sm font-medium">Personnages</h3>
         {bible.characters.map((c, i) => (
-          <div key={c.id} className="grid gap-2 rounded-md border border-line p-3 sm:grid-cols-[1fr_8rem_auto]">
-            <Input aria-label="Nom" placeholder="Nom" value={c.name} onChange={(e) => patch('characters', i, { name: e.target.value })} />
+          <div key={c.id} className="grid grid-cols-[minmax(0,1fr)_auto] gap-2 rounded-md border border-line p-3 sm:grid-cols-[minmax(0,1fr)_9rem_auto]">
+            <Input aria-label="Nom" className="col-span-2 sm:col-span-1" placeholder="Nom" value={c.name} onChange={(e) => patch('characters', i, { name: e.target.value })} />
             <select
               aria-label="Rôle"
-              className="h-10 rounded-md border border-line bg-card px-2 text-sm"
+              className="h-10 min-w-0 rounded-md border border-line bg-card px-2 text-sm"
               value={c.role}
               onChange={(e) => patch('characters', i, { role: e.target.value as typeof c.role })}
             >
@@ -169,8 +174,22 @@ function BibleEditor({
               <option value="figurant">Figurant</option>
             </select>
             <Remove k="characters" i={i} />
-            <Input aria-label="Traits" className="sm:col-span-3" placeholder="Traits" value={c.traits} onChange={(e) => patch('characters', i, { traits: e.target.value })} />
-            <Input aria-label="État actuel" className="sm:col-span-3" placeholder="État actuel" value={c.current_status} onChange={(e) => patch('characters', i, { current_status: e.target.value })} />
+            <Textarea
+              aria-label="Traits"
+              rows={1}
+              className="col-span-2 min-h-10 sm:col-span-3"
+              placeholder="Traits"
+              value={c.traits}
+              onChange={(e) => patch('characters', i, { traits: e.target.value })}
+            />
+            <Textarea
+              aria-label="État actuel"
+              rows={1}
+              className="col-span-2 min-h-10 sm:col-span-3"
+              placeholder="État actuel"
+              value={c.current_status}
+              onChange={(e) => patch('characters', i, { current_status: e.target.value })}
+            />
           </div>
         ))}
         <Button size="sm" variant="secondary" onClick={() => setBible({ ...bible, characters: [...bible.characters, { id: newId('char'), name: '', role: 'secondaire', traits: '', current_status: '' }] })}>
@@ -181,10 +200,19 @@ function BibleEditor({
       <section className="space-y-2">
         <h3 className="text-sm font-medium">Lieux</h3>
         {bible.locations.map((l, i) => (
-          <div key={l.id} className="grid gap-2 sm:grid-cols-[12rem_1fr_auto]">
+          <div key={l.id} className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-2 rounded-md border border-line p-3 sm:grid-cols-[12rem_minmax(0,1fr)_auto] sm:rounded-none sm:border-0 sm:p-0">
             <Input aria-label="Nom du lieu" placeholder="Nom du lieu" value={l.name} onChange={(e) => patch('locations', i, { name: e.target.value })} />
-            <Input aria-label="Description" placeholder="Description" value={l.description} onChange={(e) => patch('locations', i, { description: e.target.value })} />
-            <Remove k="locations" i={i} />
+            <div className="sm:order-3">
+              <Remove k="locations" i={i} />
+            </div>
+            <Textarea
+              aria-label="Description"
+              rows={1}
+              className="col-span-2 min-h-10 sm:order-2 sm:col-span-1"
+              placeholder="Description"
+              value={l.description}
+              onChange={(e) => patch('locations', i, { description: e.target.value })}
+            />
           </div>
         ))}
         <Button size="sm" variant="secondary" onClick={() => setBible({ ...bible, locations: [...bible.locations, { id: newId('loc'), name: '', description: '' }] })}>
@@ -195,8 +223,15 @@ function BibleEditor({
       <section className="space-y-2">
         <h3 className="text-sm font-medium">Règles du monde</h3>
         {bible.world_rules.map((r, i) => (
-          <div key={r.id} className="flex gap-2">
-            <Input aria-label="Règle" placeholder="Règle" value={r.rule} onChange={(e) => patch('world_rules', i, { rule: e.target.value })} />
+          <div key={r.id} className="flex items-start gap-2">
+            <Textarea
+              aria-label="Règle"
+              rows={1}
+              className="min-h-10 min-w-0 flex-1"
+              placeholder="Règle"
+              value={r.rule}
+              onChange={(e) => patch('world_rules', i, { rule: e.target.value })}
+            />
             <Remove k="world_rules" i={i} />
           </div>
         ))}
@@ -208,9 +243,16 @@ function BibleEditor({
       <section className="space-y-2">
         <h3 className="text-sm font-medium">Chronologie</h3>
         {bible.timeline_events.map((t, i) => (
-          <div key={t.id} className="grid grid-cols-[5rem_1fr_auto] gap-2">
+          <div key={t.id} className="grid grid-cols-[4.5rem_minmax(0,1fr)_auto] items-start gap-2">
             <Input aria-label="Chapitre" type="number" min={0} value={t.chapter_number} onChange={(e) => patch('timeline_events', i, { chapter_number: Number(e.target.value) })} />
-            <Input aria-label="Événement" placeholder="Événement" value={t.event} onChange={(e) => patch('timeline_events', i, { event: e.target.value })} />
+            <Textarea
+              aria-label="Événement"
+              rows={1}
+              className="min-h-10 min-w-0"
+              placeholder="Événement"
+              value={t.event}
+              onChange={(e) => patch('timeline_events', i, { event: e.target.value })}
+            />
             <Remove k="timeline_events" i={i} />
           </div>
         ))}
@@ -269,7 +311,7 @@ export function Step2Concept({ project }: { project: Project }) {
   };
 
   return (
-    <div className="mx-auto max-w-3xl space-y-5 p-4 sm:p-6">
+    <div className="mx-auto max-w-3xl space-y-5 p-3 sm:p-6">
       <div role="tablist" aria-label="Sections du concept" className="flex flex-wrap gap-2 border-b border-line pb-2">
         <button
           type="button"
@@ -318,7 +360,7 @@ export function Step2Concept({ project }: { project: Project }) {
       {/* Garder les éditeurs montés évite de flusher/réinitialiser prématurément au changement d'onglet. */}
       <div className={tab === 'concept' ? 'space-y-4' : 'hidden'}>
         {project.reference_meta?.story_memory && (
-          <Card className="space-y-2 border-accent/30 bg-accent-soft/30">
+          <Card className="space-y-2 border-accent/30 bg-accent-soft/30 wrap-anywhere">
             <h2 className="font-semibold">Mémoire extraite de l'ouvrage fourni</h2>
             <p className="text-sm text-muted">{project.reference_meta.story_memory.summary}</p>
             {project.reference_meta.story_memory.ending_state && (
@@ -372,18 +414,19 @@ export function Step2Concept({ project }: { project: Project }) {
 
       <ErrorNote error={error} />
 
-      <div className="sticky bottom-3 z-10 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-line bg-card/95 p-3 shadow-md backdrop-blur">
-        <div>
-          {earlyStage && (
-            <Button variant="secondary" disabled={busy || running} onClick={() => setRegenOpen(true)}>
-              <RefreshCw size={15} /> Régénérer concept & Bible…
-            </Button>
-          )}
-        </div>
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-line bg-card/95 p-3 shadow-md backdrop-blur sm:sticky sm:bottom-3 sm:z-10">
+        {earlyStage ? (
+          <Button variant="secondary" className="w-full sm:w-auto" disabled={busy || running} onClick={() => setRegenOpen(true)}>
+            <RefreshCw size={15} /> Régénérer concept & Bible…
+          </Button>
+        ) : (
+          <div className="hidden sm:block" />
+        )}
 
         {earlyStage ? (
           <Button
             variant="success"
+            className="w-full sm:w-auto"
             disabled={busy || running}
             loading={doing === 'outline'}
             onClick={generateOutline}
@@ -395,6 +438,7 @@ export function Step2Concept({ project }: { project: Project }) {
         ) : (
           <Button
             variant="primary"
+            className="w-full sm:w-auto"
             disabled={busy || running}
             loading={doing === 'outline'}
             onClick={() => setConfirmOutlineOpen(true)}

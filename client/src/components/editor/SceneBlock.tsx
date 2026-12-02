@@ -32,7 +32,7 @@ export function SceneBlock({ scene, locked }: { scene: Scene; locked: boolean })
 
   return (
     <Card className="space-y-3">
-      <div className="flex items-center justify-between gap-2">
+      <div className="flex flex-wrap items-center justify-between gap-2">
         <h3 className="text-sm font-semibold">Scène {scene.scene_number}</h3>
         {(scene.status === 'REVIEW' || scene.status === 'APPROVED') && (
           <span className="text-xs tabular-nums text-muted">

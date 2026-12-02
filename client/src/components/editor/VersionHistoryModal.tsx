@@ -43,7 +43,7 @@ export function VersionHistoryModal({ open, onOpenChange, targetId, field, onRes
       <ul className="space-y-3">
         {versions?.map((v) => (
           <li key={v.id} className="rounded-md border border-line p-3">
-            <div className="flex items-center justify-between gap-2">
+            <div className="flex flex-wrap items-center justify-between gap-2">
               <span className="text-xs text-muted">
                 {new Date(v.created).toLocaleString('fr-FR')} · {REASONS[v.reason] ?? v.reason}
               </span>
@@ -63,7 +63,7 @@ export function VersionHistoryModal({ open, onOpenChange, targetId, field, onRes
                 <RotateCcw size={14} /> Restaurer
               </Button>
             </div>
-            <p className="mt-2 line-clamp-4 whitespace-pre-wrap font-serif text-sm">{v.content}</p>
+            <p className="mt-2 line-clamp-4 whitespace-pre-wrap font-serif text-sm wrap-anywhere">{v.content}</p>
           </li>
         ))}
       </ul>

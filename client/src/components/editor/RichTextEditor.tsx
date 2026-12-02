@@ -43,8 +43,8 @@ export function RichTextEditor({ value, onChange, ariaLabel, readOnly = false }:
     <div
       className={
         readOnly
-          ? 'text-ink/90'
-          : 'rounded-md transition-shadow focus-within:ring-2 focus-within:ring-accent/40 focus-within:ring-offset-2 focus-within:ring-offset-paper'
+          ? 'min-w-0 max-w-full text-ink/90'
+          : 'min-w-0 max-w-full rounded-md transition-shadow focus-within:ring-2 focus-within:ring-accent/40 focus-within:ring-offset-2 focus-within:ring-offset-paper'
       }
     >
       <EditorContent editor={editor} />

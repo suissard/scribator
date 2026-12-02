@@ -90,12 +90,12 @@ export function Step1Input({ project }: { project: Project }) {
   const hasCustomLanguage = form.language && !LANGUAGES.some((l) => l.code === form.language);
 
   return (
-    <div className="mx-auto max-w-3xl space-y-6 p-4 sm:p-6">
+    <div className="mx-auto max-w-3xl space-y-6 p-3 sm:p-6">
       <Card className="space-y-4">
         <Field label="Titre">
           <Input value={form.title} onChange={(e) => update({ title: e.target.value })} />
         </Field>
-        <div className="grid gap-4 sm:grid-cols-3">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
           <Field label="Langue du livre">
             <select
               aria-label="Langue du livre"
@@ -131,7 +131,7 @@ export function Step1Input({ project }: { project: Project }) {
 
       <Card className="space-y-4">
         <h2 className="font-semibold">Longueur</h2>
-        <div className="grid gap-3 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           {LENGTH_PRESETS.map((p) => (
             <button
               key={p.id}
@@ -160,7 +160,7 @@ export function Step1Input({ project }: { project: Project }) {
           </button>
         </div>
         {form.length_preset === 'CUSTOM' && (
-          <div className="grid gap-4 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <Field label={`Chapitres : ${form.target_chapter_count}`}>
               <input
                 type="range"
@@ -216,12 +216,12 @@ export function Step1Input({ project }: { project: Project }) {
         </label>
         <label
           className={cn(
-            'flex flex-col items-center gap-2 rounded-md border-2 border-dashed border-line p-6 text-center transition-colors',
+            'flex flex-col items-center gap-2 rounded-md border-2 border-dashed border-line p-4 text-center transition-colors sm:p-6',
             terms ? 'cursor-pointer hover:bg-accent-soft/40' : 'cursor-not-allowed opacity-50',
           )}
         >
           <FileUp className="text-muted" />
-          <span className="text-sm">{uploaded || 'Choisir un fichier PDF, DOCX, EPUB ou TXT (20 Mo maximum)'}</span>
+          <span className="max-w-full text-sm wrap-anywhere">{uploaded || 'Choisir un fichier PDF, DOCX, EPUB ou TXT (20 Mo maximum)'}</span>
           <input type="file" className="sr-only" disabled={!terms || busy} accept=".pdf,.docx,.epub,.txt" onChange={(e) => onFile(e.target.files?.[0])} />
         </label>
         {project.reference_meta && (
@@ -252,17 +252,17 @@ export function Step1Input({ project }: { project: Project }) {
         <div className="flex flex-wrap items-center justify-between gap-3">
           {alreadyAnalyzed ? (
             <>
-              <Button variant="secondary" disabled={!canAnalyze || busy || running} onClick={() => setConfirmReanalyze(true)}>
+              <Button variant="secondary" className="w-full sm:w-auto" disabled={!canAnalyze || busy || running} onClick={() => setConfirmReanalyze(true)}>
                 <RefreshCw size={15} /> Relancer l'analyse
               </Button>
-              <Button variant="primary" onClick={() => setStep(2)}>
+              <Button variant="primary" className="w-full sm:w-auto" onClick={() => setStep(2)}>
                 Voir le concept <ArrowRight size={16} />
               </Button>
             </>
           ) : (
             <Button
               variant="primary"
-              className="ml-auto"
+              className="w-full sm:ml-auto sm:w-auto"
               disabled={!canAnalyze || busy || running}
               loading={running}
               onClick={launchAnalysis}

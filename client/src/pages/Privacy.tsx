@@ -14,7 +14,7 @@ export function Privacy() {
   const id = pb.authStore.record?.id;
   return (
     <AppShell>
-      <article className="mx-auto max-w-2xl space-y-4 p-4 text-sm leading-6 sm:p-6">
+      <article className="mx-auto max-w-2xl space-y-4 p-4 text-sm leading-6 wrap-anywhere sm:p-6">
         <h1 className="font-serif text-2xl font-semibold">Confidentialité</h1>
         <h2 className="pt-2 font-semibold">Données collectées</h2>
         <p>Votre adresse e-mail, votre nom, les textes de vos livres, le fichier de référence le temps de son analyse, et le journal de vos appels à l'IA (coût, nombre de tokens). Si vous renseignez votre propre clé API OpenRouter, elle est chiffrée en AES-256-GCM avant stockage et n'est jamais conservée en clair ni renvoyée au navigateur.</p>

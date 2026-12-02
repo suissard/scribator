@@ -7,6 +7,7 @@ import { useUiMode, type FontScale, type UiMode } from '@/lib/uiMode';
 import { cn } from '@/lib/utils';
 import { MockToggle } from './MockToggle';
 import { OpenRouterKeySection } from './OpenRouterKeySection';
+import { UsageBadge } from './UsageBadge';
 
 const MODES: Array<{ id: UiMode; title: string; desc: string }> = [
   {
@@ -27,7 +28,7 @@ const SCALES: Array<{ id: FontScale; label: string }> = [
   { id: 'xlarge', label: 'Très grande' },
 ];
 
-export function SettingsModal() {
+export function SettingsModal({ usageKey }: { usageKey?: unknown }) {
   const [open, setOpen] = useState(false);
   const { mode, fontScale, setMode, setFontScale, isSimple } = useUiMode();
 
@@ -35,10 +36,10 @@ export function SettingsModal() {
     <>
       <Button
         variant="ghost"
-        size={isSimple ? 'md' : 'sm'}
+        size={isSimple ? 'sm' : 'sm'}
         onClick={() => setOpen(true)}
         aria-label="Ouvrir les paramètres d'affichage"
-        className={cn(isSimple && 'px-3 text-base font-medium text-ink')}
+        className={cn(isSimple && 'px-2.5 text-sm font-medium text-ink sm:min-h-10 sm:px-3 sm:text-base')}
       >
         <Settings size={isSimple ? 18 : 15} />
         <span className={isSimple ? undefined : 'hidden md:inline'}>Paramètres</span>
@@ -81,7 +82,7 @@ export function SettingsModal() {
 
           <div className="space-y-3">
             <h3 className="text-base font-semibold">Taille des caractères</h3>
-            <div className="grid gap-3 sm:grid-cols-3">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
               {SCALES.map((s) => {
                 const active = fontScale === s.id;
                 return (
@@ -114,8 +115,13 @@ export function SettingsModal() {
                 Confidentialité et compte
               </Link>
               <MockToggle />
+              {!isSimple && (
+                <div className="sm:hidden">
+                  <UsageBadge refreshKey={usageKey} />
+                </div>
+              )}
             </div>
-            <Button variant="primary" size="lg" onClick={() => setOpen(false)}>
+            <Button variant="primary" size="lg" className="w-full sm:w-auto" onClick={() => setOpen(false)}>
               Fermer
             </Button>
           </div>

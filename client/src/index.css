@@ -18,21 +18,22 @@
   --color-ok-soft: #e6f2ea;
 }
 
-body { background: var(--color-paper); color: var(--color-ink); font-family: var(--font-sans); }
+body { background: var(--color-paper); color: var(--color-ink); font-family: var(--font-sans); overflow-x: clip; }
 
 html[data-font-scale="large"] { font-size: 18px; }
 html[data-font-scale="xlarge"] { font-size: 21px; }
 
-.prose-book { font-family: var(--font-serif); font-size: 1.0625rem; line-height: 1.75; }
+.prose-book { font-family: var(--font-serif); font-size: 1.0625rem; line-height: 1.75; overflow-wrap: anywhere; word-break: normal; }
 html[data-ui-mode="simple"] .prose-book { font-size: 1.2rem; line-height: 1.85; }
 .prose-book p { margin-bottom: 0.9em; }
+.prose-book pre, .prose-book code { white-space: pre-wrap; overflow-wrap: anywhere; }
 .prose-book hr { border: 0; text-align: center; margin: 1.5em 0; }
 .prose-book hr::after { content: "* * *"; color: var(--color-muted); }
 .prose-book h1, .prose-book h2, .prose-book h3 { font-weight: 700; margin: 1em 0 0.5em; }
 .prose-book blockquote { border-left: 3px solid var(--color-line); padding-left: 1em; font-style: italic; }
 .prose-book ul { list-style-type: "- "; padding-left: 1em; } /* le tiret d'un dialogue, pas une puce */
 .prose-book ol { list-style-type: decimal; padding-left: 1.5em; }
-.ProseMirror { outline: none; min-height: 6rem; }
+.ProseMirror { outline: none; min-height: 6rem; max-width: 100%; overflow-wrap: anywhere; }
 
 @keyframes pulse-dot { 0%, 80%, 100% { opacity: .25 } 40% { opacity: 1 } }
 .thinking-dot { animation: pulse-dot 1.4s infinite ease-in-out; }

@@ -66,14 +66,17 @@ export function AppShell({
 
   return (
     <div className="flex min-h-screen flex-col">
-      <header className="sticky top-0 z-20 flex h-16 items-center justify-between gap-2 border-b border-line bg-paper/95 px-3 backdrop-blur sm:gap-4 sm:px-4">
+      <header className="sticky top-0 z-20 flex h-16 items-center justify-between gap-2 border-b border-line bg-paper/95 px-2.5 backdrop-blur sm:gap-4 sm:px-4">
         <div className="flex min-w-0 items-center gap-2 sm:gap-3">
-          <Link to="/" className="flex shrink-0 items-center gap-2 font-serif text-xl font-semibold">
+          <Link
+            to="/"
+            className={isDashboard ? 'flex shrink-0 items-center gap-2 font-serif text-xl font-semibold' : 'hidden shrink-0 items-center gap-2 font-serif text-xl font-semibold sm:flex'}
+          >
             <Feather size={20} className="text-accent" />
-            <span className={isDashboard ? undefined : 'hidden sm:inline'}>Scribator</span>
+            <span>Scribator</span>
           </Link>
           {!isDashboard && (
-            <Button asChild variant="secondary" size="sm" className="shrink-0">
+            <Button asChild variant="secondary" size="sm" className="shrink-0 px-2.5 sm:px-3">
               <Link to="/">
                 <ArrowLeft size={15} /> Mes livres
               </Link>
@@ -99,15 +102,19 @@ export function AppShell({
             )
           ) : (
             <>
-              <MockToggle />
-              <UsageBadge refreshKey={usageKey} />
-              <Link to="/privacy" className="hidden text-xs text-muted hover:text-ink sm:inline">
+              <div className="hidden md:inline-flex">
+                <MockToggle />
+              </div>
+              <div className="hidden sm:inline-flex">
+                <UsageBadge refreshKey={usageKey} />
+              </div>
+              <Link to="/privacy" className="hidden text-xs text-muted hover:text-ink lg:inline">
                 Confidentialité
               </Link>
               <LogPanel />
             </>
           )}
-          <SettingsModal />
+          <SettingsModal usageKey={usageKey} />
           <span className="h-5 w-px bg-line" aria-hidden="true" />
           <Button
             variant="ghost"
@@ -121,7 +128,7 @@ export function AppShell({
           </Button>
         </div>
       </header>
-      <main className="flex-1">{children}</main>
+      <main className="min-w-0 flex-1">{children}</main>
 
       <Dialog
         open={confirmLogout}

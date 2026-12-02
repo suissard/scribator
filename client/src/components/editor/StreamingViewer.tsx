@@ -20,7 +20,7 @@ export function StreamingViewer({ text, label = 'scène' }: { text: string; labe
     );
   }
   return (
-    <div ref={box} aria-live="off" className="prose-book max-h-[60vh] overflow-y-auto whitespace-pre-wrap">
+    <div ref={box} aria-live="off" className="prose-book min-w-0 max-w-full max-h-[60vh] overflow-y-auto whitespace-pre-wrap wrap-anywhere">
       {text}
     </div>
   );

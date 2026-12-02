@@ -27,10 +27,10 @@ export function Step6Export({ project }: { project: Project }) {
   const partial = done > 0 && done < chapters.length;
 
   return (
-    <div className="mx-auto max-w-3xl space-y-4 p-4 sm:p-6">
+    <div className="mx-auto max-w-3xl space-y-4 p-3 sm:p-6">
       <Card className="space-y-4">
         <div className="space-y-1">
-          <h2 className="font-semibold">Exporter « {project.title} »</h2>
+          <h2 className="font-semibold wrap-anywhere">Exporter « {project.title} »</h2>
           <p className="text-sm text-muted">
             {done} chapitres validés sur {chapters.length}.
           </p>
@@ -64,7 +64,7 @@ export function Step6Export({ project }: { project: Project }) {
           <span>Ajouter la page « Écrit avec l'assistance d'une IA », que certaines plateformes de publication exigent.</span>
         </label>
 
-        <div className="grid gap-3 sm:grid-cols-3">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
           {FORMATS.map((f) => (
             <div key={f.id} className="flex flex-col gap-1.5">
               <Button

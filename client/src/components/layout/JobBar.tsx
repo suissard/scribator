@@ -100,14 +100,14 @@ function FailedJobBar({ job, onDismiss }: { job: Job; onDismiss: () => void }) {
   return (
     <div role="alert" className="border-b border-danger/30 bg-danger-soft px-4 py-2.5">
       <div className="flex items-start justify-between gap-4">
-        <div className="flex min-w-0 items-start gap-2 text-sm text-danger">
+        <div className="flex min-w-0 flex-1 items-start gap-2 text-sm text-danger">
           <AlertCircle size={18} className="mt-0.5 shrink-0" aria-hidden="true" />
-          <div className="min-w-0">
-            <p>
+          <div className="min-w-0 flex-1">
+            <p className="wrap-anywhere">
               <span className="font-semibold">{FAILED_LABELS[job.kind]}</span>
               {detail && <span className="text-danger/80"> · {detail}</span>}
             </p>
-            <p className="mt-0.5 break-words">{job.error_message || 'La génération a échoué.'}</p>
+            <p className="mt-0.5 wrap-anywhere">{job.error_message || 'La génération a échoué.'}</p>
           </div>
         </div>
         <Button size="icon" variant="ghost" aria-label="Fermer" className="h-10 w-10 shrink-0 text-danger hover:bg-danger/10 hover:text-danger" onClick={onDismiss}>
@@ -149,9 +149,9 @@ function RunningJobBar({ job }: { job: Job }) {
   return (
     <div className="border-b border-line bg-accent-soft px-4 py-2.5">
       <div className="flex items-center justify-between gap-4">
-        <div className="flex min-w-0 items-center gap-2 text-sm text-accent">
+        <div className="flex min-w-0 flex-1 items-center gap-2 text-sm text-accent">
           <Spinner />
-          <p role="status" className="min-w-0 truncate">
+          <p role="status" className="min-w-0 flex-1 truncate">
             {/* Sur téléphone, le détail prime : il dit où en est le travail. */}
             <span className={job.progress?.detail ? 'hidden font-semibold sm:inline' : 'font-semibold'}>{label}</span>
             {job.progress?.detail && <span><span className="hidden sm:inline"> · </span>{job.progress.detail}</span>}

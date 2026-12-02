@@ -31,7 +31,7 @@ export function LogPanel() {
           {entries.length === 0 && <p className="text-sm text-muted">Rien pour l'instant.</p>}
           <ul className="max-h-96 space-y-1 overflow-y-auto font-mono text-xs">
             {[...entries].reverse().map((e) => (
-              <li key={e.id} className={cn('break-words', e.level === 'error' && 'text-danger', e.level === 'warn' && 'text-stale')}>
+              <li key={e.id} className={cn('wrap-anywhere', e.level === 'error' && 'text-danger', e.level === 'warn' && 'text-stale')}>
                 <span className="text-muted">{e.time.slice(11, 19)}</span> {e.message}
                 {e.context && <span className="text-muted"> {JSON.stringify(e.context)}</span>}
               </li>

@@ -35,7 +35,7 @@ export function AutoWriteCard({ project }: { project: Project }) {
 
   return (
     <Card className="space-y-3 border-accent/25 bg-surface/60 p-4">
-      <div className="flex flex-wrap items-center justify-between gap-3">
+      <div className="flex flex-col items-stretch justify-between gap-3 sm:flex-row sm:items-center">
         <button
           type="button"
           aria-expanded={expanded}
@@ -46,7 +46,7 @@ export function AutoWriteCard({ project }: { project: Project }) {
           <div className="min-w-0">
             <h3 className="text-sm font-semibold">Écrire la suite automatiquement</h3>
             {estimate ? (
-              <p className="truncate text-xs tabular-nums text-muted">
+              <p className="text-xs tabular-nums text-muted wrap-anywhere">
                 {plural(estimate.chapters, 'chapitre')} · env. {formatDuration(estimate.duration_ms)} · {free ? 'Gratuit' : `${formatUsd(estimate.cost_low_usd)} – ${formatUsd(estimate.cost_high_usd)}`}
               </p>
             ) : (
@@ -54,7 +54,7 @@ export function AutoWriteCard({ project }: { project: Project }) {
             )}
           </div>
         </button>
-        <Button variant="secondary" size="sm" disabled={busy} loading={doing === 'start'} onClick={() => setAsking(true)}>
+        <Button variant="secondary" size="sm" className="w-full shrink-0 sm:w-auto" disabled={busy} loading={doing === 'start'} onClick={() => setAsking(true)}>
           <Wand2 size={15} /> Tout écrire
         </Button>
       </div>

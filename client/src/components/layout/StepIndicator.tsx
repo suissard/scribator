@@ -1,4 +1,5 @@
 import { Check } from 'lucide-react';
+import { useEffect, useRef } from 'react';
 import { STATUS_ORDER, type ProjectStatus } from '@/lib/types';
 import { cn } from '@/lib/utils';
 import type { StepView } from '@/store/useProjectStore';
@@ -15,8 +16,15 @@ export const maxStep = (status: ProjectStatus) => (STATUS_ORDER.indexOf(status) 
 
 export function StepIndicator({ status, active, onSelect }: { status: ProjectStatus; active: StepView; onSelect(step: StepView): void }) {
   const unlocked = maxStep(status);
+  const navRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const el = navRef.current?.querySelector<HTMLElement>('[aria-current="step"]');
+    el?.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' });
+  }, [active]);
+
   return (
-    <nav aria-label="Étapes du projet" className="flex gap-1 overflow-x-auto border-b border-line bg-card px-4 py-2">
+    <nav ref={navRef} aria-label="Étapes du projet" className="flex gap-1 overflow-x-auto border-b border-line bg-card px-2.5 py-2 sm:px-4">
       {STEPS.map(({ view, label }) => {
         // L'export reste accessible dès qu'il y a un studio : on peut exporter un livre inachevé.
         const enabled = view <= unlocked || (view === 5 && unlocked >= 4);

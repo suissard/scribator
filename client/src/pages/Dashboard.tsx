@@ -94,14 +94,19 @@ export function Dashboard() {
           </Card>
         )}
 
-        <ul className={isSimple ? 'grid gap-4' : 'grid gap-3 sm:grid-cols-2'}>
+        <ul className={isSimple ? 'grid grid-cols-1 gap-4' : 'grid grid-cols-1 gap-3 sm:grid-cols-2'}>
           {projects?.map((p) => {
             const step = STEP_NUM[p.status];
             const completed = p.status === 'COMPLETED';
             const updatedLabel = formatUpdated(p.updated);
             return (
-              <li key={p.id}>
-                <Card className="flex flex-wrap items-center justify-between gap-4 p-5 transition-colors hover:border-accent/50">
+              <li key={p.id} className="min-w-0">
+                <Card
+                  className={cn(
+                    'flex h-full flex-col justify-between gap-4 p-4 transition-colors hover:border-accent/50 sm:p-5',
+                    isSimple && 'sm:flex-row sm:items-center',
+                  )}
+                >
                   <Link to={`/projects/${p.id}`} className="min-w-0 flex-1 space-y-2">
                     <span className="block truncate font-serif text-xl font-bold sm:text-2xl">{p.title}</span>
                     <div className="flex flex-wrap items-center gap-2">
@@ -109,12 +114,12 @@ export function Dashboard() {
                         {LABELS[p.status]}
                       </Badge>
                       <span className="text-xs tabular-nums text-muted">Étape {step}/4</span>
-                      {p.genre && <span className="text-xs text-muted">· {p.genre}</span>}
+                      {p.genre && <span className="wrap-anywhere text-xs text-muted">· {p.genre}</span>}
                     </div>
                     {updatedLabel && <span className="block text-xs text-muted">{updatedLabel}</span>}
                   </Link>
 
-                  <div className="flex shrink-0 items-center gap-2">
+                  <div className={cn('flex shrink-0 items-center gap-2', !isSimple && 'justify-end')}>
                     <Button asChild variant="secondary" size={isSimple ? 'md' : 'sm'}>
                       <Link to={`/projects/${p.id}`}>
                         {completed ? 'Consulter' : 'Continuer'} <ArrowRight size={15} />
