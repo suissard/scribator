@@ -39,7 +39,7 @@ npm run db:reset
 npm run dev
 ```
 
-Pour réinitialiser la base locale sans confirmation : `npm run db:reset -- --yes` (utilise `server/.env` et `.env`). Les comptes supplémentaires se créent dans l'interface d'administration de PocketBase (http://127.0.0.1:8090/_/) : il n'y a pas d'inscription publique. Le coût des appels IA se suit dans la collection `ai_calls`.
+Pour réinitialiser la base locale sans confirmation : `npm run db:reset -- --yes` (utilise `server/.env` et `.env`). L'inscription est libre : la page de connexion permet de créer un compte (`/login` → « Créer un compte »). PocketBase impose `role = member` et un budget de 10 $ par mois à l'inscription ; les CGU s'acceptent au premier projet. Les comptes d'administration et les budgets se règlent dans l'interface d'administration de PocketBase (http://127.0.0.1:8090/_/). Le coût des appels IA se suit dans la collection `ai_calls`.
 
 ### Lancer en local via Docker (sans conflit de port)
 

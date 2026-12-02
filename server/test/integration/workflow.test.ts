@@ -20,8 +20,21 @@ afterAll(() => h.stop());
 const book = () => Array.from({ length: 4000 }, (_, i) => `Le vent soufflait fort ce soir-là ${i % 7 ? 'sur la falaise' : 'dans la lande'}.`).join('\n\n');
 
 describe('tranche 1 : fondations', () => {
-  it('refuse une inscription publique', async () => {
-    await expect(new PocketBase(h.pbUrl).collection('users').create({ email: 'x@y.co', password: 'password123', passwordConfirm: 'password123' })).rejects.toMatchObject({ status: 403 });
+  it('accepte une inscription publique avec le rôle et le budget imposés', async () => {
+    const pb = new PocketBase(h.pbUrl);
+    const rec = await pb.collection('users').create({ email: 'inscrit@test.local', password: 'password123', passwordConfirm: 'password123' });
+    expect(rec).toMatchObject({ role: 'member', monthly_budget_usd: 10, accepted_terms_at: '' });
+    await pb.collection('users').authWithPassword('inscrit@test.local', 'password123');
+    expect(pb.authStore.isValid).toBe(true);
+    await h.su.collection('users').delete(rec.id);
+  });
+
+  it("refuse à l'inscription de forcer le rôle, le budget ou les CGU", async () => {
+    for (const payload of [{ role: 'admin' }, { monthly_budget_usd: 999 }, { accepted_terms_at: '2026-01-01 00:00:00.000Z' }]) {
+      await expect(
+        new PocketBase(h.pbUrl).collection('users').create({ email: 'triche@test.local', password: 'password123', passwordConfirm: 'password123', ...payload }),
+      ).rejects.toMatchObject({ status: 400 });
+    }
   });
 
   it('refuse au navigateur de modifier le statut', async () => {
